@@ -107,18 +107,30 @@ class Posts extends AdminController
 
             if ($this->validate($rules)) {
 
+                $slug = $this->request->getPost('slug');
+                if (empty($slug)) {
+                    $slug = str_slug($this->request->getPost('title'));
+                }
+
+                $user_id = 0;
+                if (!empty($this->data['user']) && isset($this->data['user']->id)) {
+                    $user_id = $this->data['user']->id;
+                } elseif (!empty(user()) && isset(user()->id)) {
+                    $user_id = user()->id;
+                }
+
                 $item = [
                     'title' => $this->request->getPost('title'),
                     'content' => $this->request->getPost('content'),
-                    'slug' => $this->request->getPost('slug'),
+                    'slug' => $slug,
                     'date' => date("Y-m-d", strtotime($this->request->getPost('post_date'))),
                     'status' => $this->request->getPost('status'),
                     'short_description' => $this->request->getPost('short_description'),
                     'category_id' => $this->request->getPost('category_id'),
                     'featured_img_path' => $this->request->getPost('image_path'),
                     'featured_img_id' => $this->request->getPost('image_id'),
-                    'form_id' => $this->request->getPost('form_id'),
-                    'user_id' => $this->data['user']->id
+                    'form_id' => $this->request->getPost('form_id') ?: null,
+                    'user_id' => $user_id
                 ];
                 $this->posts->save($item);
 
@@ -130,14 +142,6 @@ class Posts extends AdminController
                 $this->session->setFlashData('errors_form', $validation->listErrors());
                 return redirect()->back()->withInput()->with('error', 'Unable to process your request.');
             }
-
-
-            $this->postCategories->save($item);
-
-            $this->session->setFlashData('success', trans("posts") . " " . trans("msg_suc_updated"));
-            $this->session->setFlashData("mes_settings", 1);
-
-            return redirect()->to('admin/news-updates/posts');
         }else{
             return redirect()->to('admin/news-updates/posts');
         }
@@ -189,17 +193,30 @@ class Posts extends AdminController
 
                 if ($this->validate($rules)) {
 
+                    $slug = $this->request->getPost('slug');
+                    if (empty($slug)) {
+                        $slug = str_slug($this->request->getPost('title'));
+                    }
+
+                    $user_id = 0;
+                    if (!empty($this->data['user']) && isset($this->data['user']->id)) {
+                        $user_id = $this->data['user']->id;
+                    } elseif (!empty(user()) && isset(user()->id)) {
+                        $user_id = user()->id;
+                    }
+
                     $item = [
                         'title' => $this->request->getPost('title'),
                         'content' => $this->request->getPost('content'),
+                        'slug' => $slug,
                         'date' => date("Y-m-d", strtotime($this->request->getPost('post_date'))),
                         'status' => $this->request->getPost('status'),
                         'category_id' => $this->request->getPost('category_id'),
                         'short_description' => $this->request->getPost('short_description'),
                         'featured_img_path' => $this->request->getPost('image_path'),
                         'featured_img_id' => $this->request->getPost('image_id'),
-                        'form_id' => $this->request->getPost('form_id'),
-                        'user_id' => $this->data['user']->id
+                        'form_id' => $this->request->getPost('form_id') ?: null,
+                        'user_id' => $user_id
                     ];
                     $this->posts->set($item)->where('id', $id)->update();
 
@@ -208,7 +225,8 @@ class Posts extends AdminController
 
                     return redirect()->to('admin/news-updates/posts');
                 }else{
-                    return redirect()->to('admin/news-updates/posts');
+                    $this->session->setFlashData('errors_form', $validation->listErrors());
+                    return redirect()->back()->withInput()->with('error', 'Unable to process your request.');
                 }
             }else{
                 return redirect()->to('admin/news-updates/posts');

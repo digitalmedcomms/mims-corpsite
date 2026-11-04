@@ -27,7 +27,7 @@
     <section class="content">
         <div class="container-fluid">
             <!-- Main row -->
-            <form id="form_safe" action="<?php echo base_url('admin/news-updates/posts/insert/'); ?>" method="post">
+            <form id="form_safe" action="<?php echo base_url('admin/news-updates/posts/insert'); ?>" method="post">
                 <?php echo $this->include('admin/includes/_messages') ?>
                 <div class="row">
                     <div class="col-md-8 col-lg-8 col-xl-8">
