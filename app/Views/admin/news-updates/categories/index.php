@@ -29,7 +29,7 @@
             <!-- Main row -->
             <div class="row">
                 <div class="col-lg-4 col-xl-4">
-                     <form id="form_safe" action="<?php echo base_url('admin/news-updates/categories/insert/'); ?>" method="post">
+                     <form id="form_safe" action="<?php echo base_url('admin/news-updates/categories/insert'); ?>" method="post">
                         <?php echo csrf_field() ?>
                         <div class="card card-primary card-outline card-outline-tabs">
                             <div class="card-header">
