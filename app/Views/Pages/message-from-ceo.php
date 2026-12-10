@@ -53,7 +53,7 @@
 
                 <div class="ceo-signature-block">
                     <div class="ceo-portrait">
-                        <img src="<?php echo IMG_URL . 'sohil-goswami-img-new.png'; ?>" alt="Sohil Goswami - CEO, MIMS Group">
+                        <img src="<?php echo IMG_URL . 'sohil-goswami-img-new-v2.png'; ?>" alt="Sohil Goswami - CEO, MIMS Group">
                     </div>
                     <div class="ceo-details">
                         <div class="ceo-name text-blue">Sohil Goswami</div>
